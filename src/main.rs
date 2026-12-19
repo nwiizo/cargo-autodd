@@ -8,6 +8,7 @@ use std::path::PathBuf;
 #[command(
     name = "cargo-autodd",
     version,
+    propagate_version = true,
     about = "Automatically manages dependencies in your Rust projects"
 )]
 struct Cli {
@@ -18,6 +19,9 @@ struct Cli {
 #[derive(Subcommand)]
 enum Commands {
     /// Analyze and update dependencies
+    #[command(
+        after_long_help = "Preview changes with cargo autodd --dry-run update before editing Cargo.toml."
+    )]
     Autodd(AutoddArgs),
 }
 

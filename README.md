@@ -50,6 +50,9 @@ cargo autodd
 # Preview changes without modifying files (dry-run)
 cargo autodd --dry-run
 
+# Preview the update subcommand without editing Cargo.toml or running cargo check
+cargo autodd --dry-run update
+
 # Run with debug mode for detailed analysis
 cargo autodd --debug
 # or

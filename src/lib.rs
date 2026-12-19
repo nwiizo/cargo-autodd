@@ -221,11 +221,13 @@ impl CargoAutodd {
 
     pub fn update_dependencies(&self) -> Result<()> {
         println!("🔍 Checking for dependency updates...");
-        let crate_refs = self.analyzer.analyze_dependencies()?;
-        self.updater.update_cargo_toml(&crate_refs)?;
+        self.analyze_and_update()?;
+        if self.dry_run {
+            return Ok(());
+        }
         println!("\n🔍 Verifying dependencies...");
         self.updater.verify_dependencies()?;
-        println!("✅ Dependencies updated successfully!");
+        println!("✅ Dependencies verified successfully!");
         Ok(())
     }
 
@@ -312,6 +314,7 @@ use tokio;
         let config = Config::default();
         let autodd = CargoAutodd::with_options(temp_dir.path().to_path_buf(), false, true, config);
         autodd.analyze_and_update()?;
+        autodd.update_dependencies()?;
 
         let after = std::fs::read_to_string(&cargo_toml_path)?;
         assert_eq!(
